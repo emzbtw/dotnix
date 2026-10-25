@@ -1,6 +1,7 @@
 {
   pkgs,
   lib,
+  inputs,
   ...
 }: let
   # rpiv-voice's prebuilt native binaries (mic capture, sherpa-onnx) need
@@ -50,7 +51,7 @@ in {
     ffmpegthumbnailer
     obsidian
     alejandra
-    mcp-nixos
+    inputs.nixpkgs-mcp-nixos.legacyPackages.${pkgs.stdenv.hostPlatform.system}.mcp-nixos
     stress-ng
     libnotify
     zed-editor
