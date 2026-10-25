@@ -10,7 +10,6 @@
       enable = true;
     };
     consoleLogLevel = 3;
-    initrd.verbose = false;
     kernelParams = [
       "quiet"
       "splash"
@@ -22,7 +21,6 @@
       consoleMode = "max";
       configurationLimit = 10;
     };
-    initrd.systemd.enable = true;
     initrd.kernelModules = ["nvidia" "nvidia_modeset" "nvidia_uvm" "nvidia_drm"];
     loader.efi.canTouchEfiVariables = true;
     loader.timeout = 0;
