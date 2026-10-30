@@ -21,7 +21,6 @@
     ./modules/spicetify.nix
     ./modules/syncthing.nix
     ./modules/system.nix
-    ./modules/tailscale.nix
     ./modules/umbriel.nix
     ./modules/vidicon.nix
     ./modules/voxtype.nix

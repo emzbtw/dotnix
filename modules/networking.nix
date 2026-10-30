@@ -11,14 +11,11 @@
     networkmanager.enable = true;
     networkmanager.dns = "systemd-resolved";
 
-    # ControlD free ads & tracking profile over DoT, Quad9 after it. All free
-    # profiles share 76.76.2.11; the TLS hostname picks the profile. resolved
-    # ignores FallbackDNS once DNS= is set, so Quad9 is repeated here.
     nameservers = [
-      "76.76.2.11#p2.freedns.controld.com"
-      "2606:1a40::11#p2.freedns.controld.com"
       "9.9.9.9#dns.quad9.net"
+      "149.112.112.112#dns.quad9.net"
       "2620:fe::fe#dns.quad9.net"
+      "2620:fe::9#dns.quad9.net"
     ];
   };
 
