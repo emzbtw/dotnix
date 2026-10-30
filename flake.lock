@@ -10,16 +10,16 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1792330818,
-        "narHash": "sha256-B0bIwhU/hOIqap3nRwWXQUB4UvXqQs+PDwfaiSBOaA8=",
+        "lastModified": 1793349123,
+        "narHash": "sha256-RvxNXlwCF6ER4crGdAHpc7qFLGGyU92pmfgWVLuF/XM=",
         "owner": "chojs23",
         "repo": "concord",
-        "rev": "ffa2edcca58bc5d376df10723d830f876c2c8eec",
+        "rev": "2ad3e105a04be5464807dbdf9891dc8abfbd5d74",
         "type": "github"
       },
       "original": {
         "owner": "chojs23",
-        "ref": "v2.6.3",
+        "ref": "v2.6.4",
         "repo": "concord",
         "type": "github"
       }
@@ -82,11 +82,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792709200,
-        "narHash": "sha256-Vr21G6rupEUyEmGOK0xJVTsAzz9TsR8RxqxmySQTVSU=",
+        "lastModified": 1793368183,
+        "narHash": "sha256-Yml6rg/PAHSk+BRVu7PHhNQk82gg+HIaMJrgP3R4olQ=",
         "ref": "refs/heads/main",
-        "rev": "985bab4b808334c42192a438a6060e18a2087bf2",
-        "revCount": 53,
+        "rev": "e4217b9f7852f97d1e4e87346a48c69bfa990449",
+        "revCount": 55,
         "type": "git",
         "url": "ssh://git@github.com/emzbtw/flick"
       },
@@ -373,11 +373,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1793363291,
-        "narHash": "sha256-nLOxeidCDHmorETK9oJDmfXCKbvgQfm0QS6eOGHi+e0=",
+        "lastModified": 1793368641,
+        "narHash": "sha256-wUzWf+4DKtwl7EmMLwEm0GD7YvrF0sD2QvEAojeejJ8=",
         "ref": "refs/heads/main",
-        "rev": "3cde8269c12746507eb6deea8db18ae2316de406",
-        "revCount": 1450,
+        "rev": "253089922796e726d2c4f13c12b15ee7d81aaf5a",
+        "revCount": 1452,
         "type": "git",
         "url": "https://github.com/noctalia-dev/umbriel"
       },
