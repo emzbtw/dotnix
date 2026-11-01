@@ -34,7 +34,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     vidicon = {
-      url = "github:emzbtw/vidicon";
+      url = "git+ssh://git@github.com/emzbtw/vidicon";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     voxtype = {
