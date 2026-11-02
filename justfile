@@ -106,3 +106,44 @@ log:
 [group('git')]
 show:
     git show --stat HEAD
+
+# --- packages ---
+
+# fetch a Helium release (default: latest), verify its signature, and bump modules/helium.nix
+[group('packages')]
+update-helium version="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    fpr=BE677C1989D35EAB2C5F26C9351601AD01D6378E
+    version="{{version}}"
+    if [ -z "$version" ]; then
+        version=$(curl -fsSL https://api.github.com/repos/imputnet/helium-linux/releases/latest | jq -r .tag_name)
+    fi
+    if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+        echo "unexpected version string: $version" >&2
+        exit 1
+    fi
+    current=$(sed -n 's/^ *version = "\(.*\)";$/\1/p' modules/helium.nix)
+    if [ "$version" = "$current" ]; then
+        echo "helium is already at $version"
+        exit 0
+    fi
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    url=https://github.com/imputnet/helium-linux/releases/download/$version/helium-$version-x86_64_linux.tar.xz
+    curl -fsSL -o "$tmp/helium.tar.xz" "$url"
+    curl -fsSL -o "$tmp/helium.tar.xz.asc" "$url.asc"
+    mkdir -m 700 "$tmp/gnupg"
+    nix shell nixpkgs#gnupg -c gpg --homedir "$tmp/gnupg" --quiet --import keys/helium.asc
+    # VALIDSIG's last field is the primary key fingerprint; require the pinned one.
+    if ! nix shell nixpkgs#gnupg -c gpg --homedir "$tmp/gnupg" --status-fd 1 --verify "$tmp/helium.tar.xz.asc" "$tmp/helium.tar.xz" 2>/dev/null \
+        | grep -q "^\[GNUPG:\] VALIDSIG .* $fpr$"; then
+        echo "signature check failed for $version, modules/helium.nix left unchanged" >&2
+        exit 1
+    fi
+    hash=$(nix hash file --sri "$tmp/helium.tar.xz")
+    sed -i \
+        -e "s|^\( *version = \)\"$current\";|\1\"$version\";|" \
+        -e "s|^\( *hash = \)\"sha256-[^\"]*\";|\1\"$hash\";|" \
+        modules/helium.nix
+    echo "helium $current -> $version (signature OK), review with: git diff modules/helium.nix"

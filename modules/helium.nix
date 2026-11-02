@@ -59,10 +59,10 @@
 
   # Upstream Linux binary tarball, wrapped the way nixpkgs wraps Brave
   # (pkgs/applications/networking/browsers/brave/make-brave.nix).
-  # Updates: bump `version`, download the tarball and its .asc, check it with
-  # `gpg --verify` against the key in the helium-linux README
-  # (BE67 7C19 89D3 5EAB 2C5F 26C9 3516 01AD 01D6 378E), then replace `hash`
-  # with `nix hash file --sri <tarball>`.
+  # Updates: `just update-helium [version]` downloads the tarball, verifies its
+  # .asc against keys/helium.asc (pinned fingerprint
+  # BE67 7C19 89D3 5EAB 2C5F 26C9 3516 01AD 01D6 378E), and bumps `version`
+  # and `hash`.
   helium = pkgs.stdenv.mkDerivation rec {
     pname = "helium";
     version = "0.20.3.1";
