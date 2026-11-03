@@ -26,6 +26,8 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
 ├── hardware-configuration.nix
 ├── justfile                   # command runner: rebuilds, git shortcuts, search
 ├── .sops.yaml                 # sops-nix recipient keys (public, safe to commit)
+├── keys/
+│   └── helium.asc             # Helium release signing key, pinned by fingerprint
 ├── secrets/
 │   └── secrets.yaml           # sops-encrypted values only
 └── modules/
@@ -33,6 +35,7 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
     ├── flick.nix                    # flick, the sports TV guide service
     ├── gaming.nix                   # Steam, gamemode, Proton-GE, MangoHud
     ├── glance.nix                   # Glance dashboard
+    ├── helium.nix                   # Helium browser, upstream tarball wrapped like nixpkgs' Brave
     ├── keepassxc.nix                # KeePassXC + backup service
     ├── llama-cpp.nix                # CUDA llama.cpp server + MCP wiring
     ├── neovim.nix                   # Neovim, nix-ld, lua-language-server
@@ -65,7 +68,7 @@ Modules are organized **by concern, not chronology**: a new setting goes into th
 - **`sops-nix`** for secrets, with separate machine and personal age keys. Encrypts values only, so the repo stays public and human-readable.
 - **`nixflix`**: a self-hosted media stack (Jellyfin, Sonarr, Sonarr-Anime, Radarr, Prowlarr, SABnzbd, Seerr, Recyclarr) run direct-play only, since GM204 can't decode 10-bit HEVC. Indexers and quality profiles are declared in Nix and destructively reconciled on activation.
 - **`llama-cpp`** built with `cudaSupport`, served on `:8090` in router mode with an MCP server wired in by absolute store path (the hardened unit has no `$PATH`). `cudaCapabilities` pinned to `5.2` so CUDA builds target only this card.
-- **`reel`**: a small Go TUI/CLI for Seerr, packaged as its own flake and run hourly on a systemd timer.
+- **Helium** packaged from the upstream Linux tarball and wrapped the way nixpkgs wraps Brave. `just update-helium` verifies each release's signature against `keys/helium.asc` before bumping the version and hash.
 - **`voxtype`**: offline dictation from the upstream flake (onnx build, Parakeet), run as a systemd user service on `graphical-session.target` so `voxtype configure` can restart it with `systemctl --user restart voxtype`. The unit's `path` adds two runtime lookups: the OSD frontend, found by its launcher via `$PATH`, and `which`, used to detect the typing backends (without it every output method reports unavailable). `RUST_LOG` drops the daemon and transcribe modules to `warn`, the only places that log transcript text, so dictation never reaches the journal.
 - **Quad9 DNS** over DoT in systemd-resolved, set through `networking.nameservers` as `IP#dns.quad9.net` (resolved needs an IP, and the hostname is checked against the TLS certificate). Quad9 blocks known malware domains; there is no ad blocking at the DNS level.
 - **`scx_lavd`** sched_ext scheduler, chosen over `scx_bpfland` for 1%-low focus on a topology-simple CPU paired with a GPU bottleneck.
@@ -81,6 +84,7 @@ just build      # nh os build, compile-check only
 just boot       # nh os boot, for kernel/initrd changes verified via reboot
 just upgrade    # bump all flake inputs, rebuild, --ask before activating
 just add / commit / push   # git shortcuts scoped to this repo
+just update-helium [version]   # verify and bump Helium (default: latest release)
 ```
 
 Run `just --list` (or bare `just`) from the repo for the full, grouped recipe list.
@@ -91,5 +95,4 @@ Day to day the landing path is a fish function, `nswitch`, which stages, shows a
 
 - `/etc/nixos` is a symlink to this repo, kept for tooling that assumes the default path.
 - Public on purpose: nothing here is a secret; actual secrets go through `sops-nix` rather than a private repo.
-- The `reel` and `vidicon` inputs are `git+file:` references to local directories, so this flake won't evaluate on a fresh clone without them. `git+file:` rather than `path:` deliberately. `path:` copies the directory wholesale with no gitignore filtering, which would pull `.direnv/` into the input's hash and churn the lock on every devShell rebuild. The tradeoff is that uncommitted changes in either are invisible here.
 - Editor configs (Neovim/LazyVim, Zed), fish functions, and the Umbriel `config.toml` all live outside this repo by design. So does the `~/.local/bin/keepassxc_backup.sh` script that `keepassxc.nix` runs from a systemd service.
