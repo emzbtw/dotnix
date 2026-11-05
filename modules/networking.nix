@@ -34,6 +34,9 @@
     };
   };
 
+  # IVPN daemon for the `ivpn` CLI.
+  services.ivpn.enable = true;
+
   # Enable bluetooth
   hardware.bluetooth.enable = true;
 
