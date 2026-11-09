@@ -31,9 +31,9 @@
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Scheduler
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
+    config.default_sched = "scx_lavd";
   };
 
   # Set your time zone.
