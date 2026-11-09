@@ -5,7 +5,7 @@
     # mcp-nixos only: newer nixpkgs marks fastmcp-slim broken against mcp >= 2.
     nixpkgs-mcp-nixos.url = "github:nixos/nixpkgs/02c087f3fe673c9e317f206a627cb6b910336dbe";
     concord = {
-      url = "github:chojs23/concord/v2.6.4";
+      url = "github:chojs23/concord/v2.7.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flick = {
