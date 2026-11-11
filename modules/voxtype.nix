@@ -3,7 +3,20 @@
   pkgs,
   ...
 }: let
-  voxtype = inputs.voxtype.packages.${pkgs.stdenv.hostPlatform.system};
+  upstream = inputs.voxtype.packages.${pkgs.stdenv.hostPlatform.system};
+  # nixpkgs' cargoSetupHook makes rusqlite and onig_sys link the system
+  # libraries (44cddf92c4), but voxtype's flake doesn't list them.
+  # Drop once fixed upstream.
+  withLibs = libs: pkg:
+    pkg.overrideAttrs (old: {
+      buildInputs = old.buildInputs ++ libs;
+    });
+  voxtype = {
+    onnx = upstream.onnx.overrideAttrs {
+      paths = [(withLibs [pkgs.sqlite pkgs.oniguruma] upstream.voxtype-onnx-unwrapped)];
+    };
+    osd-native = withLibs [pkgs.sqlite] upstream.osd-native;
+  };
 in {
   environment.systemPackages = [voxtype.onnx voxtype.osd-native];
 
