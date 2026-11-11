@@ -60,14 +60,6 @@
     tealdeer
     starship
     fastfetch
-    # concord 2.7.0's btls-sys runs `git apply` on its bundled BoringSSL, but
-    # nix/package.nix doesn't provide git. Drop once fixed upstream.
-    (inputs.concord.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs (old: {
-      nativeBuildInputs = old.nativeBuildInputs ++ [pkgs.git];
-      cargoArtifacts = old.cargoArtifacts.overrideAttrs (o: {
-        nativeBuildInputs = o.nativeBuildInputs ++ [pkgs.git];
-      });
-    }))
     wl-clipboard
     proton-vpn-cli
     translate-shell
