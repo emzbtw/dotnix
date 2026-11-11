@@ -299,11 +299,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1792860698,
-        "narHash": "sha256-cgTI5TPP9fNyo/v5VMcrJ7LObtl5gU71F4KkCkCyxPA=",
+        "lastModified": 1794396968,
+        "narHash": "sha256-9PSn0PVeSDBxXRG7pRvksjVDiY9o/KmGpLuOkPoNi/Y=",
         "ref": "refs/heads/main",
-        "rev": "89484f4aa78d90afe001f24a63da2dfcd1d38d5e",
-        "revCount": 93,
+        "rev": "dcdeee879004688e1828e0106f6fde36fb3fea23",
+        "revCount": 94,
         "type": "git",
         "url": "ssh://git@github.com/emzbtw/vidicon"
       },
