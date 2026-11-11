@@ -27,6 +27,7 @@ in {
     wantedBy = ["graphical-session.target"];
     path = [voxtype.osd-native pkgs.which];
     environment.RUST_LOG = "voxtype=info,voxtype::daemon=warn,voxtype::transcribe=warn,warn";
+    environment.VOXTYPE_TRAY_ENABLED = "false";
     serviceConfig = {
       ExecStart = "${voxtype.onnx}/bin/voxtype daemon";
       Restart = "on-failure";
