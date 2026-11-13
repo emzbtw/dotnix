@@ -1,12 +1,16 @@
 {
   pkgs,
   lib,
+  inputs,
   ...
 }: {
   # Gaming
-  # Steam
+  # Steam, wrapped with Millennium (steambrew.app) from upstream's flake
+  nixpkgs.overlays = [inputs.millennium.overlays.default];
+
   programs.steam = {
     enable = true;
+    package = pkgs.millennium-steam;
     extraPackages = with pkgs; [mangohud];
     extraCompatPackages = with pkgs; [proton-ge-bin];
   };
