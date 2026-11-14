@@ -42,6 +42,8 @@ in {
     just
     nixd
     herdr
+    herdr-core
+    herdr-desktop
     ffmpeg
     stylua
     gnumake
