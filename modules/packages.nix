@@ -24,11 +24,8 @@ in {
   # Install firefox.
   programs.firefox.enable = true;
 
-  # Screen recorder (NVENC). ffmpeg_8: gsr wrongly rejects FFmpeg 9 on legacy_580 (NVENC API 13.0).
-  programs.gpu-screen-recorder = {
-    enable = true;
-    package = pkgs.gpu-screen-recorder.override {ffmpeg = pkgs.ffmpeg_8;};
-  };
+  # Screen recorder (NVENC).
+  programs.gpu-screen-recorder.enable = true;
 
   # List packages installed in system profile. To search, run:
   # $ nix search wget
