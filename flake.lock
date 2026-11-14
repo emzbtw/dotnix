@@ -25,11 +25,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794598681,
-        "narHash": "sha256-eb/49iITTobd0efFU7VXh+pxKzU3so+Z0wmo73kFtok=",
+        "lastModified": 1794677931,
+        "narHash": "sha256-R+xLcXaZpk6iz8QSa8UQ22exJAKJcePdvuTU+9Jc+5U=",
         "ref": "refs/heads/main",
-        "rev": "bf06dc1ba96309a6dbf0bb7f5b4a517737e07b44",
-        "revCount": 59,
+        "rev": "be15cca3286db802958fa276670c9d42ae1fd0c8",
+        "revCount": 61,
         "type": "git",
         "url": "ssh://git@github.com/emzbtw/flick"
       },
