@@ -125,11 +125,11 @@
         "vpn-confinement": "vpn-confinement"
       },
       "locked": {
-        "lastModified": 1795038522,
-        "narHash": "sha256-V3UI8I9k0Zd5MrhAV/pbjfzzL/3JSd29bgnWmoLiuCU=",
+        "lastModified": 1795338591,
+        "narHash": "sha256-W9hoQD+/f7ejxXkgmMm1gRimvsZGSz6nrv1OZK+Watk=",
         "owner": "kiriwalawren",
         "repo": "nixflix",
-        "rev": "99c38d8ad4a8d8acbee6d3b4c5cb5fddef7709f9",
+        "rev": "85e51853833e2cc21ee1586c6bb2a056c6256f62",
         "type": "github"
       },
       "original": {
