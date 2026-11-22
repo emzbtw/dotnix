@@ -11,9 +11,15 @@
     pkg.overrideAttrs (old: {
       buildInputs = old.buildInputs ++ libs;
     });
+  # Upstream's fat LTO OOMs the 1.3.1 build here; thin LTO fits.
+  lowMemLto = pkg:
+    pkg.overrideAttrs {
+      CARGO_PROFILE_RELEASE_LTO = "thin";
+      CARGO_PROFILE_RELEASE_CODEGEN_UNITS = "16";
+    };
   voxtype = {
     onnx = upstream.onnx.overrideAttrs {
-      paths = [(withLibs [pkgs.sqlite pkgs.oniguruma] upstream.voxtype-onnx-unwrapped)];
+      paths = [(lowMemLto (withLibs [pkgs.sqlite pkgs.oniguruma] upstream.voxtype-onnx-unwrapped))];
     };
     osd-native = withLibs [pkgs.sqlite] upstream.osd-native;
   };
