@@ -6,6 +6,8 @@
 }: let
   dumpDir = config.services.forgejo.dump.backupDir;
   driveDevice = "/dev/disk/by-uuid/8c2f751c-d436-4411-92d2-a02709cb7cb9";
+  # system units have no session bus, so send through emz's
+  notifySend = "${pkgs.util-linux}/bin/runuser -u emz -- ${pkgs.coreutils}/bin/env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus ${pkgs.libnotify}/bin/notify-send";
   resticCommon = {
     passwordFile = config.sops.secrets."restic/password".path;
     initialize = true;
@@ -70,17 +72,31 @@ in {
     unitConfig = {
       RequiresMountsFor = "/mnt/backup";
       OnFailure = ["notify-failure@%n.service"];
+      OnSuccess = ["forgejo-drive-unmount.service"];
     };
+  };
+
+  # separate unit: the restic job's PrivateTmp namespace can't unmount for the host
+  systemd.services.forgejo-drive-unmount = {
+    description = "Unmount the backup drive after a successful backup";
+    path = [pkgs.systemd pkgs.util-linux];
+    serviceConfig.Type = "oneshot";
+    script = ''
+      if systemctl stop mnt-backup.mount && ! mountpoint -q /mnt/backup; then
+        ${notifySend} "Drive backup done" "Safe to unplug."
+      else
+        ${notifySend} -u critical "Drive backup done" "/mnt/backup is still in use, unmount it before unplugging."
+      fi
+    '';
   };
 
   systemd.services.restic-backups-forgejo-b2.unitConfig.OnFailure = ["notify-failure@%n.service"];
 
-  # system units have no session bus, so send through emz's
   systemd.services."notify-failure@" = {
     description = "Desktop notification for failed %i";
     serviceConfig = {
       Type = "oneshot";
-      ExecStart = "${pkgs.util-linux}/bin/runuser -u emz -- ${pkgs.coreutils}/bin/env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus ${pkgs.libnotify}/bin/notify-send -u critical \"Backup failed\" \"%i, see journalctl -u %i\"";
+      ExecStart = "${notifySend} -u critical \"Backup failed\" \"%i, see journalctl -u %i\"";
     };
   };
 }
