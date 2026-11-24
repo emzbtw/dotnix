@@ -33,6 +33,7 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
 └── modules/
     ├── desktop.nix                  # gvfs, GTK/Qt integration, theming, fonts
     ├── flick.nix                    # flick, the sports TV guide service
+    ├── forgejo.nix                  # local Forgejo, restic backups to B2 and an external drive
     ├── gaming.nix                   # Steam, gamemode, Proton-GE, MangoHud
     ├── glance.nix                   # Glance dashboard
     ├── helium.nix                   # Helium browser, upstream tarball wrapped like nixpkgs' Brave

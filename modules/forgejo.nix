@@ -64,6 +64,20 @@ in {
   # run on plug-in instead of on a timer
   systemd.services.restic-backups-forgejo-drive = {
     wantedBy = ["mnt-backup.mount"];
-    unitConfig.RequiresMountsFor = "/mnt/backup";
+    unitConfig = {
+      RequiresMountsFor = "/mnt/backup";
+      OnFailure = ["notify-failure@%n.service"];
+    };
+  };
+
+  systemd.services.restic-backups-forgejo-b2.unitConfig.OnFailure = ["notify-failure@%n.service"];
+
+  # system units have no session bus, so send through emz's
+  systemd.services."notify-failure@" = {
+    description = "Desktop notification for failed %i";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.util-linux}/bin/runuser -u emz -- ${pkgs.coreutils}/bin/env DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus ${pkgs.libnotify}/bin/notify-send -u critical \"Backup failed\" \"%i, see journalctl -u %i\"";
+    };
   };
 }
