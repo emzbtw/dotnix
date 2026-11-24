@@ -9,6 +9,7 @@
   resticCommon = {
     passwordFile = config.sops.secrets."restic/password".path;
     initialize = true;
+    runCheck = true;
     paths = [dumpDir];
     backupPrepareCommand = ''
       ${pkgs.coreutils}/bin/rm -f ${dumpDir}/*
