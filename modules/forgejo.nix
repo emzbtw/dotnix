@@ -80,14 +80,37 @@ in {
   systemd.services.forgejo-drive-unmount = {
     description = "Unmount the backup drive after a successful backup";
     path = [pkgs.systemd pkgs.util-linux];
-    serviceConfig.Type = "oneshot";
+    serviceConfig = {
+      Type = "oneshot";
+      StateDirectory = "backup-drive";
+    };
     script = ''
+      touch /var/lib/backup-drive/last-success
       if systemctl stop mnt-backup.mount && ! mountpoint -q /mnt/backup; then
         ${notifySend} "Drive backup done" "Safe to unplug."
       else
         ${notifySend} -u critical "Drive backup done" "/mnt/backup is still in use, unmount it before unplugging."
       fi
     '';
+  };
+
+  # user unit so it runs inside the session and the notification is seen
+  systemd.user.services.backup-drive-reminder = {
+    description = "Remind to plug in the backup drive";
+    serviceConfig.Type = "oneshot";
+    script = ''
+      if [ -z "$(${pkgs.findutils}/bin/find /var/lib/backup-drive/last-success -mtime -30 2>/dev/null)" ]; then
+        ${pkgs.libnotify}/bin/notify-send "Backup drive" "No drive backup in 30 days, plug it in."
+      fi
+    '';
+  };
+
+  systemd.user.timers.backup-drive-reminder = {
+    wantedBy = ["timers.target"];
+    timerConfig = {
+      OnCalendar = "monthly";
+      Persistent = true;
+    };
   };
 
   systemd.services.restic-backups-forgejo-b2.unitConfig.OnFailure = ["notify-failure@%n.service"];
