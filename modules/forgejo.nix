@@ -1,9 +1,11 @@
 {
   pkgs,
   config,
+  utils,
   ...
 }: let
   dumpDir = config.services.forgejo.dump.backupDir;
+  driveDevice = "/dev/disk/by-uuid/8c2f751c-d436-4411-92d2-a02709cb7cb9";
   resticCommon = {
     passwordFile = config.sops.secrets."restic/password".path;
     initialize = true;
@@ -47,11 +49,11 @@ in {
       environmentFile = config.sops.secrets."restic/b2_env".path;
     };
 
-  # mounted by systemd whenever it is plugged in
+  # noauto: mounted by the drive job, so boot and switch never wait for an absent drive
   fileSystems."/mnt/backup" = {
-    device = "/dev/disk/by-uuid/8c2f751c-d436-4411-92d2-a02709cb7cb9";
+    device = driveDevice;
     fsType = "ext4";
-    options = ["nofail" "noatime" "x-gvfs-show"];
+    options = ["noauto" "nofail" "noatime" "x-gvfs-show"];
   };
 
   services.restic.backups.forgejo-drive =
@@ -63,7 +65,7 @@ in {
 
   # run on plug-in instead of on a timer
   systemd.services.restic-backups-forgejo-drive = {
-    wantedBy = ["mnt-backup.mount"];
+    wantedBy = ["${utils.escapeSystemdPath driveDevice}.device"];
     unitConfig = {
       RequiresMountsFor = "/mnt/backup";
       OnFailure = ["notify-failure@%n.service"];
