@@ -3,6 +3,7 @@
     ./hardware-configuration.nix
     ./modules/desktop.nix
     ./modules/flick.nix
+    ./modules/forgejo.nix
     ./modules/gaming.nix
     ./modules/glance.nix
     ./modules/helium.nix

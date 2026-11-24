@@ -35,4 +35,6 @@
     mode = "0600";
     owner = "emz";
   };
+  sops.secrets."restic/b2_env" = {};
+  sops.secrets."restic/password" = {};
 }
