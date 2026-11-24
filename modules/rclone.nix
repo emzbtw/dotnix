@@ -19,11 +19,10 @@
   };
 
   systemd.timers.rclone-gdrive-sync = {
-    description = "Run rclone Google Drive sync every 8 hours";
+    description = "Run rclone Google Drive sync daily";
     wantedBy = ["timers.target"];
     timerConfig = {
-      OnBootSec = "5m";
-      OnUnitActiveSec = "8h";
+      OnCalendar = "daily";
       Persistent = true;
     };
   };

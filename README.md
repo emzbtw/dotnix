@@ -31,13 +31,14 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
 ├── secrets/
 │   └── secrets.yaml           # sops-encrypted values only
 └── modules/
+    ├── backup-drive.nix             # external backup drive: mount on plug-in, unmount, reminder, failure alerts
     ├── desktop.nix                  # gvfs, GTK/Qt integration, theming, fonts
     ├── flick.nix                    # flick, the sports TV guide service
     ├── forgejo.nix                  # local Forgejo, restic backups to B2 and an external drive
     ├── gaming.nix                   # Steam, gamemode, Proton-GE, MangoHud
     ├── glance.nix                   # Glance dashboard
     ├── helium.nix                   # Helium browser, upstream tarball wrapped like nixpkgs' Brave
-    ├── keepassxc.nix                # KeePassXC + backup service
+    ├── keepassxc.nix                # KeePassXC + database copy to the backup drive
     ├── llama-cpp.nix                # CUDA llama.cpp server + MCP wiring
     ├── neovim.nix                   # Neovim, nix-ld, lua-language-server
     ├── networking.nix               # hostname, NetworkManager, Quad9 DoT, Bluetooth
@@ -96,4 +97,4 @@ Day to day the landing path is a fish function, `nswitch`, which stages, shows a
 
 - `/etc/nixos` is a symlink to this repo, kept for tooling that assumes the default path.
 - Public on purpose: nothing here is a secret; actual secrets go through `sops-nix` rather than a private repo.
-- Editor configs (Neovim/LazyVim, Zed), fish functions, and the Umbriel `config.toml` all live outside this repo by design. So does the `~/.local/bin/keepassxc_backup.sh` script that `keepassxc.nix` runs from a systemd service.
+- Editor configs (Neovim/LazyVim, Zed), fish functions, and the Umbriel `config.toml` all live outside this repo by design.

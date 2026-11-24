@@ -1,6 +1,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./modules/backup-drive.nix
     ./modules/desktop.nix
     ./modules/flick.nix
     ./modules/forgejo.nix
