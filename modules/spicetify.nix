@@ -10,7 +10,7 @@ in {
   programs.spicetify = {
     enable = true;
     enabledExtensions = with spicePkgs.extensions; [
-      adblock
+      adblockify
       hidePodcasts
       shuffle
       fullAppDisplay
