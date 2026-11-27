@@ -38,6 +38,26 @@
         "url": "ssh://git@github.com/emzbtw/flick"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795801582,
+        "narHash": "sha256-I89k8HiKFeJacJlXMSOJ3qrxQ3Zrk1Yu1kBKFTvWtO8=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "c91150b41dab0eac403800e8d005946d8f1fd68c",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "millennium": {
       "inputs": {
         "millennium-src": "millennium-src",
@@ -223,6 +243,7 @@
     "root": {
       "inputs": {
         "flick": "flick",
+        "luciole": "luciole",
         "millennium": "millennium",
         "nix-index-database": "nix-index-database",
         "nixflix": "nixflix",

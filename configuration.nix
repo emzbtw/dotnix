@@ -10,6 +10,7 @@
     ./modules/helium.nix
     ./modules/keepassxc.nix
     ./modules/llama-cpp.nix
+    ./modules/luciole.nix
     ./modules/neovim.nix
     ./modules/networking.nix
     ./modules/noctalia.nix

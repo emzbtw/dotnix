@@ -8,6 +8,10 @@
       url = "git+ssh://git@github.com/emzbtw/flick";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    luciole = {
+      url = "github:noctalia-dev/luciole";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     millennium = {
       url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -51,6 +55,7 @@
     self,
     nixpkgs,
     flick,
+    luciole,
     nix-index-database,
     nixflix,
     sops-nix,
@@ -63,6 +68,7 @@
       modules = [
         ./configuration.nix
         flick.nixosModules.default
+        luciole.nixosModules.default
         nix-index-database.nixosModules.default
         nixflix.nixosModules.default
         sops-nix.nixosModules.sops
