@@ -14,10 +14,7 @@
       tweaks = ["rimless"];
       variant = "mocha";
     })
-    (catppuccin-papirus-folders.override {
-      accent = "mauve";
-      flavor = "mocha";
-    })
+    papirus-icon-theme
   ];
 
   fonts.packages = with pkgs; [
