@@ -42,7 +42,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     voxtype = {
-      url = "github:peteonrails/voxtype/v1.3.1";
+      url = "github:peteonrails/voxtype/v1.3.2";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     xdg-desktop-portal-umbriel = {
