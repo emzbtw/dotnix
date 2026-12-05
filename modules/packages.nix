@@ -27,6 +27,9 @@ in {
   # Screen recorder (NVENC).
   programs.gpu-screen-recorder.enable = true;
 
+  # Stable path for herdr-core's agent skill, linked from ~/.agents/skills.
+  environment.pathsToLink = ["/share/skills"];
+
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
@@ -41,7 +44,6 @@ in {
     btop
     just
     nixd
-    herdr
     herdr-core
     herdr-desktop
     ffmpeg
