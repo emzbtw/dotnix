@@ -61,7 +61,6 @@
     starship
     fastfetch
     wl-clipboard
-    proton-vpn-cli
     translate-shell
   ];
 }
