@@ -30,10 +30,6 @@
       # so only the overrides are needed
       engines = [
         {
-          name = "mojeek";
-          disabled = false;
-        }
-        {
           name = "qwant";
           disabled = false;
         }
