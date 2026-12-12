@@ -69,7 +69,7 @@ in {
     playerctl
     hyphenDicts.en_GB
     libreoffice-qt-stable
-    nvtopPackages.nvidia
+    nvtop
     hunspellDicts.en_GB-ise
     vial
   ];
