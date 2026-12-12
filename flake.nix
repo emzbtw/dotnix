@@ -37,10 +37,6 @@
       url = "git+ssh://git@github.com/emzbtw/vidicon";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    voxtype = {
-      url = "github:peteonrails/voxtype/v1.3.2";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     xdg-desktop-portal-umbriel = {
       url = "github:noctalia-dev/xdg-desktop-portal-umbriel";
       inputs.nixpkgs.follows = "nixpkgs";

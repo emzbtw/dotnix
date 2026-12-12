@@ -55,8 +55,7 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
     ├── syncthing.nix                # Syncthing, syncs files over the LAN
     ├── system.nix                   # boot, kernel, scheduler, locale, audio, user
     ├── umbriel.nix                  # Umbriel compositor + portal
-    ├── vidicon.nix                  # vidicon, an IPTV player, flake-packaged
-    └── voxtype.nix                  # Voxtype offline speech-to-text from the upstream flake + user service
+    └── vidicon.nix                  # vidicon, an IPTV player, flake-packaged
 ```
 
 Modules are organized **by concern, not chronology**: a new setting goes into the module it belongs to, or gets its own file only once that concern is stable.
@@ -71,7 +70,6 @@ Modules are organized **by concern, not chronology**: a new setting goes into th
 - **`nixflix`**: a self-hosted media stack (Jellyfin, Sonarr, Sonarr-Anime, Radarr, Prowlarr, SABnzbd, Seerr, Recyclarr) run direct-play only, since GM204 can't decode 10-bit HEVC. Indexers and quality profiles are declared in Nix and destructively reconciled on activation.
 - **`llama-cpp`** built with `cudaSupport`, served on `:8090` in router mode with an MCP server wired in by absolute store path (the hardened unit has no `$PATH`). `cudaCapabilities` pinned to `5.2` so CUDA builds target only this card.
 - **Helium** packaged from the upstream Linux tarball and wrapped the way nixpkgs wraps Brave. `just update-helium` verifies each release's signature against `keys/helium.asc` before bumping the version and hash.
-- **`voxtype`**: offline dictation from the upstream flake (onnx build, Parakeet), run as a systemd user service on `graphical-session.target` so `voxtype configure` can restart it with `systemctl --user restart voxtype`. The unit's `path` adds two runtime lookups: the OSD frontend, found by its launcher via `$PATH`, and `which`, used to detect the typing backends (without it every output method reports unavailable). `RUST_LOG` drops the daemon and transcribe modules to `warn`, the only places that log transcript text, so dictation never reaches the journal.
 - **Quad9 DNS** over DoT in systemd-resolved, set through `networking.nameservers` as `IP#dns.quad9.net` (resolved needs an IP, and the hostname is checked against the TLS certificate). Quad9 blocks known malware domains; there is no ad blocking at the DNS level.
 - **`scx_lavd`** sched_ext scheduler, chosen over `scx_bpfland` for 1%-low focus on a topology-simple CPU paired with a GPU bottleneck.
 - **`nixd`** wired into both Neovim and Zed for evaluation-based NixOS option completion and hover docs against this flake's own `nixosConfigurations`.
