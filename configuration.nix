@@ -26,6 +26,7 @@
     ./modules/syncthing.nix
     ./modules/system.nix
     ./modules/umbriel.nix
+    ./modules/verba.nix
     ./modules/vidicon.nix
   ];
 }

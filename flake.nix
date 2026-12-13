@@ -21,6 +21,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     reel.url = "git+file:///home/emz/Projects/reel";
+    verba.url = "git+file:///home/emz/Projects/verba";
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
