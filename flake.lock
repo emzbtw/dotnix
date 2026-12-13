@@ -301,11 +301,11 @@
         "nixpkgs": "nixpkgs_3"
       },
       "locked": {
-        "lastModified": 1797127478,
-        "narHash": "sha256-XKE0rY7sr5U0QllQpEAiPF7txg11ex2GBs7g1HX6DGU=",
+        "lastModified": 1797132660,
+        "narHash": "sha256-q8VgbyQlfw7Ff+jjpiCa9eKESTgNJshvqzdgXy2j2kM=",
         "ref": "refs/heads/main",
-        "rev": "626a51f295ad68a0421bae7b115473e681aa60fe",
-        "revCount": 7,
+        "rev": "a6e2807c61c4a0ad097b8f655daaa5e644c158c1",
+        "revCount": 16,
         "type": "git",
         "url": "file:///home/emz/Projects/verba"
       },
