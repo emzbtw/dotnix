@@ -65,11 +65,11 @@
   # and `hash`.
   helium = pkgs.stdenv.mkDerivation rec {
     pname = "helium";
-    version = "0.23.3.1";
+    version = "0.23.4.1";
 
     src = pkgs.fetchurl {
       url = "https://github.com/imputnet/helium-linux/releases/download/${version}/helium-${version}-x86_64_linux.tar.xz";
-      hash = "sha256-5mQ6FRkuT1RaXUVuHw4eP/dw+DWGSoMYbkTNUmvtQmM=";
+      hash = "sha256-Bez6BMWjKXBGFWr8y3LDli0hCPpG2VZjmeA6dj0/0/o=";
     };
 
     dontConfigure = true;
