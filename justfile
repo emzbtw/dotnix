@@ -147,3 +147,52 @@ update-helium version="":
         -e "s|^\( *hash = \)\"sha256-[^\"]*\";|\1\"$hash\";|" \
         modules/helium.nix
     echo "helium $current -> $version (signature OK), review with: git diff modules/helium.nix"
+
+# fetch a Claude Code release manifest (default: latest), verify its signature, and bump modules/claude-code.nix
+[group('packages')]
+update-claude-code version="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    fpr=31DDDE24DDFAB679F42D7BD2BAA929FF1A7ECACE
+    base=https://downloads.claude.ai/claude-code-releases
+    version="{{version}}"
+    if [ -z "$version" ]; then
+        version=$(curl -fsSL "$base/latest")
+    fi
+    if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+        echo "unexpected version string: $version" >&2
+        exit 1
+    fi
+    current=$(sed -n 's/^ *version = "\(.*\)";$/\1/p' modules/claude-code.nix)
+    if [ "$version" = "$current" ]; then
+        echo "claude-code is already at $version"
+        exit 0
+    fi
+    tmp=$(mktemp -d)
+    trap 'rm -rf "$tmp"' EXIT
+    curl -fsSL -o "$tmp/manifest.json" "$base/$version/manifest.zst.json"
+    curl -fsSL -o "$tmp/manifest.json.sig" "$base/$version/manifest.zst.json.sig"
+    mkdir -m 700 "$tmp/gnupg"
+    nix shell nixpkgs#gnupg -c gpg --homedir "$tmp/gnupg" --quiet --import keys/claude-code.asc
+    # VALIDSIG's last field is the primary key fingerprint; require the pinned one.
+    if ! nix shell nixpkgs#gnupg -c gpg --homedir "$tmp/gnupg" --status-fd 1 --verify "$tmp/manifest.json.sig" "$tmp/manifest.json" 2>/dev/null \
+        | grep -q "^\[GNUPG:\] VALIDSIG .* $fpr$"; then
+        echo "signature check failed for $version, modules/claude-code.nix left unchanged" >&2
+        exit 1
+    fi
+    # The signed manifest must name the version we asked for, so an old signed manifest can't be passed off as new.
+    if [ "$(jq -r .version "$tmp/manifest.json")" != "$version" ]; then
+        echo "manifest version does not match $version" >&2
+        exit 1
+    fi
+    binary=$(jq -r '.platforms["linux-x64"].binary' "$tmp/manifest.json")
+    checksum=$(jq -r '.platforms["linux-x64"].checksum' "$tmp/manifest.json")
+    if [ "$binary" != "claude.zst" ] || ! [[ "$checksum" =~ ^[0-9a-f]{64}$ ]]; then
+        echo "unexpected linux-x64 entry: binary=$binary checksum=$checksum" >&2
+        exit 1
+    fi
+    sed -i \
+        -e "s|^\( *version = \)\"$current\";|\1\"$version\";|" \
+        -e "s|^\( *checksum = \)\"[0-9a-f]*\";|\1\"$checksum\";|" \
+        modules/claude-code.nix
+    echo "claude-code $current -> $version (signature OK), review with: git diff modules/claude-code.nix"

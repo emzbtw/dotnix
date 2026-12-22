@@ -61,7 +61,6 @@ in {
     stress-ng
     libnotify
     zed-editor
-    claude-code
     unigine-heaven
     pi-voice
     python3
