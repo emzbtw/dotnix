@@ -4,6 +4,7 @@
     ./modules/backup-drive.nix
     ./modules/claude-code.nix
     ./modules/desktop.nix
+    ./modules/exile-hub.nix
     ./modules/flick.nix
     ./modules/forgejo.nix
     ./modules/gaming.nix

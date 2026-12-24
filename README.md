@@ -33,6 +33,7 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
 └── modules/
     ├── backup-drive.nix             # external backup drive: mount on plug-in, unmount, reminder, failure alerts
     ├── desktop.nix                  # gvfs, GTK/Qt integration, theming, fonts
+    ├── exile-hub.nix                # exile-hub, Path of Exile companion tools, flake-packaged
     ├── flick.nix                    # flick, the sports TV guide service
     ├── forgejo.nix                  # local Forgejo, restic backups to B2 and an external drive
     ├── gaming.nix                   # Steam, gamemode, Proton-GE, MangoHud
