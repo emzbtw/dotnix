@@ -30,6 +30,8 @@ in {
         SSH_PORT = 2222;
       };
       service.DISABLE_REGISTRATION = true;
+      # default "session" clashes with changedetection-io on localhost
+      session.COOKIE_NAME = "forgejo_session";
     };
     dump = {
       enable = true;
