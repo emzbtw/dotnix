@@ -2,6 +2,7 @@
   imports = [
     ./hardware-configuration.nix
     ./modules/backup-drive.nix
+    ./modules/changedetection-io.nix
     ./modules/claude-code.nix
     ./modules/desktop.nix
     ./modules/exile-hub.nix
