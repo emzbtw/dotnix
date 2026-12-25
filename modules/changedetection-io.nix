@@ -29,7 +29,11 @@ in {
   # removes the old images
   virtualisation.podman.autoPrune.enable = true;
 
-  systemd.services.changedetection-io.environment.DISABLE_VERSION_CHECK = "true";
+  systemd.services.changedetection-io = {
+    environment.DISABLE_VERSION_CHECK = "true";
+    # wait for the Chromium container, checks fail without it
+    after = ["podman-changedetection-io-playwright.service"];
+  };
 
   services.ntfy-sh = {
     enable = true;
