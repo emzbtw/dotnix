@@ -51,7 +51,7 @@ in {
     gnumake
     ddcutil
     equibop
-    chromium
+    brave-origin
     hunspell
     nautilus
     ffmpegthumbnailer
