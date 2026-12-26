@@ -45,11 +45,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797938808,
-        "narHash": "sha256-gYDbi+9Ljy+xsvdeybLBd1XZ0yYAG3+ZpbOVKqJK5lQ=",
+        "lastModified": 1798255337,
+        "narHash": "sha256-FaQpzcTto38SpXL+nk+0UaopqLKWkeVrcOqocaT6X+Q=",
         "owner": "noctalia-dev",
         "repo": "luciole",
-        "rev": "36ce1a3913c47397f4da41cc68fe0b720d3ade15",
+        "rev": "868397dbc46871925cf61e6501437ea791fab099",
         "type": "github"
       },
       "original": {
@@ -151,11 +151,11 @@
     },
     "nixpkgs_2": {
       "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
+        "lastModified": 1798133650,
+        "narHash": "sha256-2rvXFYkA23euPm2t5DRYd3QPDFRqZ29gRciOCJCUpuU=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
+        "rev": "cdaea047fcab9e534ffff5011e32872ec500665d",
         "type": "github"
       },
       "original": {
@@ -318,11 +318,11 @@
         "xdg-desktop-portal-umbriel": "xdg-desktop-portal-umbriel"
       },
       "locked": {
-        "lastModified": 1797926755,
-        "narHash": "sha256-g6EZQFDjRkKOINwjvADUBK192xI9j0G8ApmMS80Dcg8=",
+        "lastModified": 1798283339,
+        "narHash": "sha256-CLRC+yCin5bHffAY/V2Rbk1Nnv/opH4XPhfZHOPA+so=",
         "ref": "refs/heads/main",
-        "rev": "6290de3d7139ea18f082d043b81ceafe4a7bfc0d",
-        "revCount": 2043,
+        "rev": "db3a1d94e9ed39264436db49363a6bbe98a2cb8a",
+        "revCount": 2068,
         "type": "git",
         "url": "https://github.com/noctalia-dev/umbriel"
       },
@@ -356,11 +356,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1794396968,
-        "narHash": "sha256-9PSn0PVeSDBxXRG7pRvksjVDiY9o/KmGpLuOkPoNi/Y=",
+        "lastModified": 1798245482,
+        "narHash": "sha256-oO6tTidN0/51W1nj+vCWRHtXT8HOhjV8gsf+Nm/6lb0=",
         "ref": "refs/heads/main",
-        "rev": "dcdeee879004688e1828e0106f6fde36fb3fea23",
-        "revCount": 94,
+        "rev": "32746797bec37077ce7a2799640a991d2e5fc2ff",
+        "revCount": 174,
         "type": "git",
         "url": "ssh://git@github.com/emzbtw/vidicon"
       },
