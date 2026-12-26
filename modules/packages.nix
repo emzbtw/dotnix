@@ -63,7 +63,7 @@ in {
     zed-editor
     unigine-heaven
     pi-voice
-    python3
+    (removeAttrs python3 ["doc"]) # docs build broken, nixpkgs#607229
     nodejs
     playerctl
     hyphenDicts.en_GB
