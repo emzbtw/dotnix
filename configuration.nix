@@ -10,7 +10,6 @@
     ./modules/forgejo.nix
     ./modules/gaming.nix
     ./modules/glance.nix
-    ./modules/helium.nix
     ./modules/keepassxc.nix
     ./modules/llama-cpp.nix
     ./modules/luciole.nix
