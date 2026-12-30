@@ -2,7 +2,7 @@
   description = "dotnix: single-machine NixOS flake";
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    # mcp-nixos only: newer nixpkgs marks fastmcp-slim broken against mcp >= 2.
+    # mcp-nixos only: its fastmcp 3.4.7 dependency fails a test in newer nixpkgs.
     nixpkgs-mcp-nixos.url = "github:nixos/nixpkgs/02c087f3fe673c9e317f206a627cb6b910336dbe";
     exile-hub.url = "git+file:///home/emz/Projects/exile-hub";
     flick = {
