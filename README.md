@@ -15,7 +15,7 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
 | **Shell (desktop)** | Noctalia v5, with noctalia-greeter as display manager |
 | **Shell / Terminal** | fish / kitty |
 | **Editor** | Neovim (LazyVim, unmanaged by Nix) + Zed |
-| **Kernel** | `linuxPackages_latest`, `scx_lavd` scheduler via `services.scx.enable` |
+| **Kernel** | `linuxPackages_latest`, `scx_lavd` scheduler via `services.scx-loader` |
 
 ## Structure
 
@@ -32,6 +32,8 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
 │   └── secrets.yaml           # sops-encrypted values only
 └── modules/
     ├── backup-drive.nix             # external backup drive: mount on plug-in, unmount, reminder, failure alerts
+    ├── changedetection-io.nix       # changedetection.io price tracker, desktop alerts through local ntfy
+    ├── claude-code.nix              # Claude Code, pinned to signed upstream releases
     ├── desktop.nix                  # gvfs, GTK/Qt integration, theming, fonts
     ├── exile-hub.nix                # exile-hub, Path of Exile companion tools, flake-packaged
     ├── flick.nix                    # flick, the sports TV guide service
@@ -40,6 +42,7 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
     ├── glance.nix                   # Glance dashboard
     ├── keepassxc.nix                # KeePassXC + database copy to the backup drive
     ├── llama-cpp.nix                # CUDA llama.cpp server + MCP wiring
+    ├── luciole.nix                  # Luciole file manager
     ├── neovim.nix                   # Neovim, nix-ld, lua-language-server
     ├── networking.nix               # hostname, NetworkManager, Quad9 DoT, Bluetooth
     ├── nixflix.nix                  # Jellyfin / *arr / SABnzbd / Seerr / Recyclarr
@@ -55,6 +58,7 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
     ├── syncthing.nix                # Syncthing, syncs files over the LAN
     ├── system.nix                   # boot, kernel, scheduler, locale, audio, user
     ├── umbriel.nix                  # Umbriel compositor + portal
+    ├── verba.nix                    # verba, dictation daemon as a user service, flake-packaged
     └── vidicon.nix                  # vidicon, an IPTV player, flake-packaged
 ```
 
@@ -64,10 +68,10 @@ Modules are organized **by concern, not chronology**: a new setting goes into th
 
 - **Flakes, no Home Manager.** Kept deliberately simple; complexity gets added only once a workflow has stabilized (YAGNI over structure-for-its-own-sake).
 - **Umbriel + Noctalia**, after a KDE Plasma → niri → Hyprland → Umbriel migration. Compositor from a flake input, shell and greeter from nixpkgs. Xwayland is on-demand via `xwayland-satellite` with no configuration beyond the package being present.
-- **`nh` + `just`** for the rebuild loop: `just switch` / `try` / `build` map to `nh os switch` / `test` / `build`, plus `upgrade` for bumping flake inputs and git shortcuts (`add`, `commit`, `push`, `diff`, `log`) scoped to this repo.
+- **`nh` + `just`** for the rebuild loop: `just switch` / `test` / `build` map to `nh os switch` / `test` / `build`, plus `upgrade` for bumping flake inputs and git shortcuts (`add`, `commit`, `push`, `diff`, `log`) scoped to this repo.
 - **`direnv` + `nix-direnv`** for per-project toolchains. Language tooling lives in each project's own flake `devShell`, not in `packages.nix`, so Go versions can diverge between projects and an agent working in a repo sees only that repo's tools. `nh clean` runs with `--no-direnv` so it doesn't garbage-collect the devShell gcroots.
 - **`sops-nix`** for secrets, with separate machine and personal age keys. Encrypts values only, so the repo stays public and human-readable.
-- **`nixflix`**: a self-hosted media stack (Jellyfin, Sonarr, Sonarr-Anime, Radarr, Prowlarr, SABnzbd, Seerr, Recyclarr) run direct-play only, since GM204 can't decode 10-bit HEVC. Indexers and quality profiles are declared in Nix and destructively reconciled on activation.
+- **`nixflix`**: a self-hosted media stack (Jellyfin, Sonarr, Radarr, Prowlarr, SABnzbd, Seerr, Recyclarr), with anime handled by the main Sonarr and Radarr, run direct-play only, since GM204 can't decode 10-bit HEVC. Indexers and quality profiles are declared in Nix and destructively reconciled on activation.
 - **`llama-cpp`** built with `cudaSupport`, served on `:8090` in router mode with an MCP server wired in by absolute store path (the hardened unit has no `$PATH`). `cudaCapabilities` pinned to `5.2` so CUDA builds target only this card.
 - **Quad9 DNS** over DoT in systemd-resolved, set through `networking.nameservers` as `IP#dns.quad9.net` (resolved needs an IP, and the hostname is checked against the TLS certificate). Quad9 blocks known malware domains; there is no ad blocking at the DNS level.
 - **`scx_lavd`** sched_ext scheduler, chosen over `scx_bpfland` for 1%-low focus on a topology-simple CPU paired with a GPU bottleneck.
