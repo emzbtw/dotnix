@@ -27,8 +27,8 @@
     kernel.sysctl = {"vm.swappiness" = 10;};
   };
 
-  # Use latest kernel the nvidia driver supports.
-  boot.kernelPackages = pkgs.linuxPackages_7_3; # nvidia 580 fails on 7.4, nixpkgs#607411
+  # Use latest kernel.
+  boot.kernelPackages = pkgs.linuxPackages_latest;
 
   # Scheduler
   services.scx-loader = {
