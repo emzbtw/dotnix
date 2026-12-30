@@ -63,7 +63,7 @@ in {
     zed-editor
     unigine-heaven
     pi-voice
-    (removeAttrs (python3.withPackages (ps: [ps.pillow])) ["doc"]) # pillow for noctalia's brave-origin template; docs build broken, nixpkgs#607229
+    (python3.withPackages (ps: [ps.pillow])) # pillow for noctalia's brave-origin template
     nodejs
     playerctl
     hyphenDicts.en_GB
