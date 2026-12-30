@@ -1,26 +1,8 @@
 {
   pkgs,
-  lib,
   inputs,
   ...
-}: let
-  # rpiv-voice's prebuilt native binaries (mic capture, sherpa-onnx) need
-  # ALSA and libstdc++ on LD_LIBRARY_PATH to dlopen on NixOS.
-  pi-voice = pkgs.symlinkJoin {
-    name = "pi-coding-agent-voice";
-    paths = [pkgs.pi-coding-agent];
-    nativeBuildInputs = [pkgs.makeWrapper];
-    postBuild = ''
-      wrapProgram $out/bin/pi \
-        --prefix LD_LIBRARY_PATH : ${
-        lib.makeLibraryPath [
-          pkgs.alsa-lib
-          pkgs.stdenv.cc.cc.lib
-        ]
-      }
-    '';
-  };
-in {
+}: {
   # Install firefox.
   programs.firefox.enable = true;
 
@@ -62,7 +44,7 @@ in {
     libnotify
     zed-editor
     unigine-heaven
-    pi-voice
+    pi-coding-agent
     (python3.withPackages (ps: [ps.pillow])) # pillow for noctalia's brave-origin template
     nodejs
     playerctl
