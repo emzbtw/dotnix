@@ -7,6 +7,7 @@
 
     sonarr = {
       enable = true;
+      anime.enable = true;
       config = {
         apiKey = {_secret = config.sops.secrets."sonarr/api_key".path;};
         hostConfig = {
@@ -16,19 +17,9 @@
       };
     };
 
-    sonarr-anime = {
-      enable = true;
-      config = {
-        apiKey = {_secret = config.sops.secrets."sonarr-anime/api_key".path;};
-        hostConfig = {
-          username = "admin";
-          password = {_secret = config.sops.secrets."sonarr-anime/password".path;};
-        };
-      };
-    };
-
     radarr = {
       enable = true;
+      anime.enable = true;
       config = {
         apiKey = {_secret = config.sops.secrets."radarr/api_key".path;};
         hostConfig = {

@@ -14,7 +14,6 @@
     restartUnits = ["glance.service"];
     content = ''
       SONARR_API_KEY=${config.sops.placeholder."sonarr/api_key"}
-      SONARR_ANIME_API_KEY=${config.sops.placeholder."sonarr-anime/api_key"}
       RADARR_API_KEY=${config.sops.placeholder."radarr/api_key"}
       SABNZBD_API_KEY=${config.sops.placeholder."sabnzbd/api_key"}
       JELLYFIN_API_KEY=${config.sops.placeholder."jellyfin/api_key"}
