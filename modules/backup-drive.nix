@@ -44,10 +44,16 @@ in {
   # user unit so it runs inside the session and the notification is seen
   systemd.user.services.backup-drive-reminder = {
     description = "Remind to plug in the backup drive";
-    serviceConfig.Type = "oneshot";
+    serviceConfig = {
+      Type = "oneshot";
+      # notify-send fails until noctalia is up
+      Restart = "on-failure";
+      RestartSec = "1min";
+    };
     script = ''
       if [ -z "$(${pkgs.findutils}/bin/find /var/lib/backup-drive/last-success -mtime -30 2>/dev/null)" ]; then
-        ${pkgs.libnotify}/bin/notify-send "Backup drive" "No drive backup in 30 days, plug it in."
+        # -t 0 keeps it up until dismissed
+        ${pkgs.libnotify}/bin/notify-send -u critical -t 0 "Backup drive" "No drive backup in 30 days, plug it in."
       fi
     '';
   };
@@ -55,7 +61,7 @@ in {
   systemd.user.timers.backup-drive-reminder = {
     wantedBy = ["timers.target"];
     timerConfig = {
-      OnCalendar = "monthly";
+      OnCalendar = "daily";
       Persistent = true;
     };
   };
