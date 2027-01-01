@@ -1,6 +1,7 @@
 {
   imports = [
     ./hardware-configuration.nix
+    ./modules/antigravity-cli.nix
     ./modules/backup-drive.nix
     ./modules/changedetection-io.nix
     ./modules/claude-code.nix

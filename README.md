@@ -31,6 +31,7 @@ This isn't meant as a drop-in template: hardware paths, hostnames, and a fair nu
 ├── secrets/
 │   └── secrets.yaml           # sops-encrypted values only
 └── modules/
+    ├── antigravity-cli.nix          # Google Antigravity CLI (agy), pinned to upstream releases, unsigned
     ├── backup-drive.nix             # external backup drive: mount on plug-in, unmount, reminder, failure alerts
     ├── changedetection-io.nix       # changedetection.io price tracker, desktop alerts through local ntfy
     ├── claude-code.nix              # Claude Code, pinned to signed upstream releases

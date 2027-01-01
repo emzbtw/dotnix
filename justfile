@@ -157,3 +157,41 @@ update-claude-code version="":
         -e "s|^\( *checksum = \)\"[0-9a-f]*\";|\1\"$checksum\";|" \
         modules/claude-code.nix
     echo "claude-code $current -> $version (signature OK), review with: git diff modules/claude-code.nix"
+
+# fetch an Antigravity CLI release manifest (default: latest, unsigned) and bump modules/antigravity-cli.nix
+[group('packages')]
+update-antigravity-cli version="":
+    #!/usr/bin/env bash
+    set -euo pipefail
+    base=https://storage.googleapis.com/antigravity-public/antigravity-cli
+    version="{{version}}"
+    if [ -z "$version" ]; then
+        version=$(curl -fsSL "$base/latest")
+    fi
+    if ! [[ "$version" =~ ^[0-9]+(\.[0-9]+)+$ ]]; then
+        echo "unexpected version string: $version" >&2
+        exit 1
+    fi
+    current=$(sed -n 's/^ *version = "\(.*\)";$/\1/p' modules/antigravity-cli.nix)
+    if [ "$version" = "$current" ]; then
+        echo "antigravity-cli is already at $version"
+        exit 0
+    fi
+    manifest=$(curl -fsSL "$base/$version/manifest.json")
+    if [ "$(jq -r .version <<<"$manifest")" != "$version" ]; then
+        echo "manifest version does not match $version" >&2
+        exit 1
+    fi
+    url=$(jq -r '.platforms["linux-x64"].url' <<<"$manifest")
+    sha512=$(jq -r '.platforms["linux-x64"].sha512' <<<"$manifest")
+    # The URL has a build ID after the version, so it can't be derived from the version alone.
+    if ! [[ "$url" =~ ^"$base/$version-"[0-9]+/linux-x64/cli_linux_x64\.tar\.gz$ ]] || ! [[ "$sha512" =~ ^[0-9a-f]{128}$ ]]; then
+        echo "unexpected linux-x64 entry: url=$url sha512=$sha512" >&2
+        exit 1
+    fi
+    sed -i \
+        -e "s|^\( *version = \)\".*\";|\1\"$version\";|" \
+        -e "s|^\( *url = \)\".*\";|\1\"$url\";|" \
+        -e "s|^\( *sha512 = \)\".*\";|\1\"$sha512\";|" \
+        modules/antigravity-cli.nix
+    echo "antigravity-cli $current -> $version (unsigned manifest), review with: git diff modules/antigravity-cli.nix"
